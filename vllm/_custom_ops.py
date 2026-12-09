@@ -1874,6 +1874,20 @@ def silu_and_mul_mxfp4_experts_quant(
 
 
 # fp8
+def w8a16_fp8_skinny_mm(
+    x: torch.Tensor,
+    weight: torch.Tensor,
+    weight_scale: torch.Tensor,
+    bias: torch.Tensor | None = None,
+) -> torch.Tensor:
+    """`x @ (weight * weight_scale).T + bias` for 1 to 16 rows of BF16 `x`,
+    an FP8 E4M3 `weight` of shape [N, K] and one FP32 `weight_scale`. The
+    activation is not quantized. SM12x only."""
+    out = torch.empty(x.shape[0], weight.shape[0], dtype=x.dtype, device=x.device)
+    torch.ops._C.w8a16_fp8_skinny_mm(out, x, weight, weight_scale, bias)
+    return out
+
+
 def scaled_fp8_quant(
     input: torch.Tensor,
     scale: torch.Tensor | None = None,

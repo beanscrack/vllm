@@ -74,6 +74,9 @@ from vllm.model_executor.kernels.linear.fp8.triton import (
     TritonFp8BlockLinearKernel,
     TritonFp8LinearKernel,
 )
+from vllm.model_executor.kernels.linear.fp8.w8a16_skinny import (
+    W8A16SkinnyFp8LinearKernel,
+)
 from vllm.model_executor.kernels.linear.fp8.xpu import (
     XPUFp8BlockLinearKernel,
     XPUFp8W8A16BlockLinearKernel,
@@ -502,6 +505,7 @@ _POSSIBLE_INT8_KERNELS: dict[PlatformEnum, list[type[Int8LinearKernel]]] = {
 # in priority/performance order (when available)
 _POSSIBLE_FP8_KERNELS: dict[PlatformEnum, list[type[Fp8LinearKernel]]] = {
     PlatformEnum.CUDA: [
+        W8A16SkinnyFp8LinearKernel,
         FlashInferFp8LinearKernel,
         CutlassFp8LinearKernel,
         B12xTensorFp8LinearKernel,

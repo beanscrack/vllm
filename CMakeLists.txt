@@ -846,6 +846,13 @@ if(VLLM_GPU_LANG STREQUAL "CUDA" OR VLLM_GPU_LANG STREQUAL "HIP")
       "${CUTLASS_DIR}/examples/common"
   )
 
+  # W8A16 FP8 linear for up to 16 tokens (vllm/model_executor/kernels/linear/fp8/w8a16_skinny.py).
+  optional_cuda_sources(w8a16_fp8_skinny
+    ARCHS 12.8: 12.0af 12.1af
+    SRCS "csrc/quantization/w8a16_fp8_skinny/w8a16_fp8_skinny.cu"
+    DEFINES VLLM_ENABLE_W8A16_FP8_SKINNY=1
+  )
+
   optional_cuda_sources(fused_kda_decode
     ARCHS 13.0: 9.0a 10.0f 12.0f
     SRCS "csrc/kimi_k3/fused_kda_decode_kernel.cu"
